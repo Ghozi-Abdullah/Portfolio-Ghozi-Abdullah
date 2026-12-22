@@ -563,6 +563,64 @@ a.round-btn:hover { transform: rotate(45deg); }
 .project__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 
 /* =========================================================
+   PROJECTS — kartu project (section sebelum portfolio)
+   ========================================================= */
+.showcase {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+  overflow-x: clip;
+}
+.showcase__intro {
+  max-width: 52ch;
+  margin-bottom: clamp(28px, 4vw, 52px);
+  font-size: clamp(16px, 1.4vw, 19px);
+  color: var(--muted);
+}
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 80px) clamp(20px, 3vw, 40px);
+}
+.show-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.show-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
+}
+.show-card__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.show-card__media > img.zoomable:hover { transform: scale(1.03); }
+.show-card__body { padding-top: 22px; }
+.show-card--wide .show-card__body { padding-top: 0; }
+.show-card__meta { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+.show-card__title {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.show-card--wide .show-card__title { font-size: clamp(30px, 3.4vw, 50px); }
+.show-card__body > p:not(.show-card__meta) { max-width: 56ch; margin-bottom: 18px; }
+
+/* tile berisi mockup perangkat (latar putih) */
+.tile--device img { object-fit: contain; padding: 12%; }
+
+/* =========================================================
    Judul besar section (experience, organization)
    ========================================================= */
 .big-heading {
@@ -1008,6 +1066,9 @@ html.lb-open { overflow: hidden; }
 
 @media (max-width: 1024px) {
   .nav__links { gap: 20px; }
+  .showcase__grid { grid-template-columns: 1fr; }
+  .show-card--wide { display: block; }
+  .show-card--wide .show-card__body { padding-top: 22px; }
   .certs__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .about__body { grid-template-columns: 1fr; }

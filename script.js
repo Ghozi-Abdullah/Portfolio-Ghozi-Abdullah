@@ -26,6 +26,7 @@
   const revealTargets = [
     '.hero__intro', '.hero__social', '.stat',
     '.about__hello', '.about__text p', '.about__col',
+    '.showcase__intro', '.show-card',
     '.tile', '.project__media', '.project__info',
     '.big-heading', '.xp__item',
     '.org-card', '.vol__title', '.vol__list li', '.certs__row figure',
@@ -140,6 +141,7 @@
 
   /* 6. Lightbox ------------------------------------------- */
   const zoomSelector = [
+    '.show-card__media > img',
     '.project__media img:not(.devices__tablet):not(.devices__phone)',
     '.xp__photos img', '.org-card img', '.vol__list img', '.certs__row img'
   ].join(',');

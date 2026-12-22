@@ -145,7 +145,7 @@ export const TIPE_WORDS = {
   FLPP: ['flpp', 'rumah subsidi flpp'],
   LNP: ['lnp'],
   'Top Up': ['top up', 'topup'],
-  'Karyawan': ['karyawan bri', 'karyawan', 'pegawai bri', 'pegawai'],
+  'Karyawan': ['karyawan', 'pegawai'],
   ETB: ['etb', 'existing to bank', 'nasabah existing'],
   'Local Champ': ['local champ', 'local champion', 'dev local champion'],
   'Dev Tier 3': ['dev tier 3', 'developer tier 3', 'tier 3', 'tier3'],
