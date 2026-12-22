@@ -11,16 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 
-  <!-- Angka ?v=4 memaksa browser mengambil file terbaru. Naikkan angkanya (v=4, v=5, ...)
+  <!-- Angka ?v=5 memaksa browser mengambil file terbaru. Naikkan angkanya (v=4, v=5, ...)
        setiap kali style.css atau script.js diubah. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <!-- Tandai bahwa JavaScript aktif (supaya animasi pembuka tidak berkedip) -->
   <script>
     document.documentElement.classList.add('js');
     setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 2500);
   </script>
-  <script src="script.js?v=4" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="script.js?v=5" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 
@@ -106,7 +106,7 @@
         <!-- potongan sudut kiri bawah -->
         <div class="hero__rail">
           <a href="#experience" class="rail__link" aria-label="See my experience"><img src="assets/img/bri-team.webp" alt="" class="rail__thumb"></a>
-          <a href="#p-kpr-portfolio" class="rail__link" aria-label="See the KPR Portfolio Dashboard"><img src="assets/img/kpr-portfolio.webp" alt="" class="rail__thumb"></a>
+          <a href="#p-kpr" class="rail__link" aria-label="See the KPR Analytics Dashboard"><img src="assets/img/kpr-demo-direktur.webp" alt="" class="rail__thumb"></a>
           <a href="#portfolio" class="round-btn" aria-label="See my portfolio">
             <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
@@ -224,9 +224,9 @@
     <!-- ============ PORTFOLIO (grid foto + kata besar) ============ -->
     <section id="portfolio" class="portfolio wrap">
       <div class="tiles">
-        <a href="#p-kpr-portfolio" class="tile"><img src="assets/img/kpr-portfolio.webp" alt="KPR Portfolio Dashboard"></a>
-        <a href="#p-kpr-performance" class="tile"><img src="assets/img/kpr-performance-mar.webp" alt="KPR Performance Monitoring Dashboard"></a>
-        <a href="#p-kpr-realization" class="tile"><img src="assets/img/kpr-realization-annual.webp" alt="KPR Realization Monitoring Dashboard"></a>
+        <a href="#p-kpr" class="tile"><img src="assets/img/kpr-demo-direktur.webp" alt="KPR Analytics Dashboard"></a>
+        <a href="#p-peta" class="tile"><img src="assets/img/peta-industri.webp" alt="Peta Perbankan industry view"></a>
+        <a href="#p-tracking" class="tile"><img src="assets/img/tracking-pasar.webp" alt="Tracking Loker job market overview"></a>
         <a href="#p-food" class="tile tile--invert"><img src="assets/img/food-agri-trend.webp" alt="Agricultural production trend chart"></a>
         <a href="#p-mall" class="tile tile--invert"><img src="assets/img/revou-mall-dashboard.webp" alt="Brunswick Square Mall sales dashboard"></a>
         <a href="#p-web" class="tile tile--yellow"><img src="assets/img/revou-web-laptop.webp" alt="Team 4 Jayapura website dashboard on a laptop"></a>
@@ -237,56 +237,141 @@
     <!-- Daftar proyek -->
     <section class="projects wrap" aria-label="Projects">
 
-      <article id="p-kpr-portfolio" class="project">
-        <div class="project__media">
-          <figure><img src="assets/img/kpr-portfolio.webp" alt="KPR Portfolio Dashboard with segment breakdowns" loading="lazy"></figure>
-        </div>
-        <div class="project__info">
-          <p class="project__meta">PT Bank Rakyat Indonesia Tbk, 2026</p>
-          <h3 class="project__title"><span>KPR Portfolio Dashboard</span></h3>
-          <p>
-            A single view of the KPR (home loan) portfolio, filterable by regional office, branch,
-            and period, with breakdowns for commercial, subsidized, primary, secondary, and
-            refinancing loans. Built to track performance across business units and support
-            data-driven decisions.
-          </p>
-          <ul class="tags tags--line"><li>Dashboard</li><li>Banking</li><li>Python</li></ul>
-        </div>
-      </article>
-
-      <article id="p-kpr-performance" class="project">
+      <article id="p-kpr" class="project" data-gallery>
         <div class="project__media project__media--two">
-          <figure><img src="assets/img/kpr-performance-mar.webp" alt="KPR performance overview for March 2026" loading="lazy"><figcaption>March 2026 performance overview</figcaption></figure>
-          <figure><img src="assets/img/kpr-performance-apr.webp" alt="KPR performance overview for April 2026" loading="lazy"><figcaption>April 2026 performance overview</figcaption></figure>
+          <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+4 photos</button>
+          <figure><img src="assets/img/kpr-demo-direktur.webp" alt="KPR Analytics executive summary with outstanding, NPL and disbursement tiles" loading="lazy"><figcaption>Executive summary</figcaption></figure>
+          <figure><img src="assets/img/kpr-demo-portofolio.webp" alt="KPR Analytics portfolio tree by segment" loading="lazy"><figcaption>Portfolio by segment</figcaption></figure>
+          <div class="gallery-extra" hidden>
+            <img src="assets/img/kpr-demo-performance.webp" alt="Performance view with daily growth, RM quadrants and productivity" data-caption="Performance: daily growth, RM quadrants and productivity" loading="lazy">
+            <img src="assets/img/kpr-demo-ringkasan.webp" alt="Summary view with KPI cards and a map of Indonesia by region" data-caption="Summary with a regional map of Indonesia" loading="lazy">
+            <img src="assets/img/kpr-demo-realisasi.webp" alt="Monthly realization by loan source" data-caption="Monthly realization by loan source" loading="lazy">
+            <img src="assets/img/kpr-demo-sla.webp" alt="Loan application SLA tracker by stage" data-caption="Application SLA by stage" loading="lazy">
+          </div>
         </div>
         <div class="project__info">
-          <p class="project__meta">Maganghub Batch 2, BRI, 2026</p>
-          <h3 class="project__title"><span>KPR Performance Monitoring Dashboard</span></h3>
+          <p class="project__meta">Built at BRI Consumer Loan Group, 2026. Demo uses dummy data</p>
+          <h3 class="project__title"><span>KPR Analytics Dashboard</span></h3>
           <p>
-            Monthly performance overview of KPR across regional offices, used to compare results
-            month to month and spot units that need attention.
+            The home loan dashboard I built for daily monitoring: outstanding, NPL, disbursement
+            against target, realization by source, portfolio segments, and application SLA across
+            18 regions, with an interactive map of Indonesia. A Python pipeline turns the source
+            spreadsheets into compact data files, and a built-in assistant answers questions such as
+            "which region has the highest NPL?". This demo runs on dummy data with generic labels.
           </p>
-          <ul class="tags tags--line"><li>Dashboard</li><li>Monitoring</li></ul>
+          <ul class="tags tags--line"><li>Python</li><li>JavaScript</li><li>Chart.js</li><li>Google Apps Script</li></ul>
+          <div class="project__links">
+            <a href="demo/kpr-analytics/" class="pill pill--dark" target="_blank" rel="noopener">Open demo</a>
+          </div>
         </div>
       </article>
 
-      <article id="p-kpr-realization" class="project">
+      <article id="p-peta" class="project" data-gallery>
         <div class="project__media project__media--two">
-          <figure><img src="assets/img/kpr-realization-annual.webp" alt="Annual monthly KPR realization trends" loading="lazy"><figcaption>Annual monthly realization trends</figcaption></figure>
-          <figure><img src="assets/img/kpr-realization-daily.webp" alt="Daily KPR realization monitoring" loading="lazy"><figcaption>Daily realization monitoring</figcaption></figure>
+          <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+3 photos</button>
+          <figure><img src="assets/img/peta-industri.webp" alt="Banking industry by bank group with credit and deposit growth" loading="lazy"><figcaption>Industry by bank group</figcaption></figure>
+          <figure><img src="assets/img/peta-banding.webp" alt="Three banks compared side by side" loading="lazy"><figcaption>Compare 2–3 banks</figcaption></figure>
+          <div class="gallery-extra" hidden>
+            <img src="assets/img/peta-beranda.webp" alt="Peta Perbankan home page" data-caption="Home: records of the latest quarter" loading="lazy">
+            <img src="assets/img/peta-bank.webp" alt="Banks ranked within their peer group" data-caption="Banks ranked within their peer group" loading="lazy">
+            <img src="assets/img/peta-provinsi.webp" alt="Credit and deposits by province" data-caption="Credit and deposits by province" loading="lazy">
+          </div>
         </div>
         <div class="project__info">
-          <p class="project__meta">Maganghub Batch 2, BRI, 2026</p>
-          <h3 class="project__title"><span>KPR Realization Monitoring Dashboard</span></h3>
+          <p class="project__meta">Personal project, 2026. Public data</p>
+          <h3 class="project__title"><span>Peta Perbankan</span></h3>
           <p>
-            Tracks KPR realization month by month across the year, plus a daily view for following
-            progress within the current month.
+            Financial reports of 100 Indonesian banks that can be ranked within their peer group or
+            put side by side, loan and deposit rates per bank, and industry-wide credit by province
+            from Bank Indonesia's SEKI statistics. New SEKI releases are checked twice a week and
+            added automatically.
           </p>
-          <ul class="tags tags--line"><li>Dashboard</li><li>Trend analysis</li></ul>
+          <ul class="tags tags--line"><li>Python</li><li>GitHub Actions</li><li>JavaScript</li><li>Public data</li></ul>
+          <div class="project__links">
+            <a href="https://ghozi-abdullah.github.io/Mapping-Perbankan/" class="pill pill--dark" target="_blank" rel="noopener">Visit website</a>
+            <a href="https://github.com/Ghozi-Abdullah/Mapping-Perbankan" class="pill" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
         </div>
       </article>
 
-      <article id="p-food" class="project">
+      <article id="p-tracking" class="project" data-gallery>
+        <div class="project__media project__media--two">
+          <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+1 photo</button>
+          <figure><img src="assets/img/tracking-pasar.webp" alt="Job market overview with daily active openings" loading="lazy"><figcaption>Job market overview</figcaption></figure>
+          <figure><img src="assets/img/tracking-lowongan.webp" alt="Job search home page" loading="lazy"><figcaption>Job search</figcaption></figure>
+          <div class="gallery-extra" hidden>
+            <img src="assets/img/tracking-cv.webp" alt="Openings matched to an uploaded CV" data-caption="Openings matched to an uploaded CV" loading="lazy">
+          </div>
+        </div>
+        <div class="project__info">
+          <p class="project__meta">Personal project, 2026</p>
+          <h3 class="project__title"><span>Tracking Loker</span></h3>
+          <p>
+            Nearly 20,000 job openings from more than 6,000 companies across 38 provinces, refreshed
+            every morning and evening by a scraper that runs on GitHub Actions. Job seekers can filter
+            by education and major, read a job-market overview, and upload a CV to get openings
+            matched to their background.
+          </p>
+          <ul class="tags tags--line"><li>Python</li><li>GitHub Actions</li><li>JavaScript</li><li>Web scraping</li></ul>
+          <div class="project__links">
+            <a href="https://trackingloker.github.io/Tracking-Loker/" class="pill pill--dark" target="_blank" rel="noopener">Visit website</a>
+            <a href="https://github.com/trackingloker/Tracking-Loker" class="pill" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="p-hadir" class="project" data-gallery>
+        <div class="project__media project__media--two">
+          <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+1 photo</button>
+          <figure><img src="assets/img/hadir-rekap.webp" alt="Monthly attendance recap" loading="lazy"><figcaption>Monthly recap for payroll</figcaption></figure>
+          <figure><img src="assets/img/hadir-karyawan.webp" alt="Employee list with illustrated avatars" loading="lazy"><figcaption>Employee list</figcaption></figure>
+          <div class="gallery-extra" hidden>
+            <img src="assets/img/hadir-absen.webp" alt="Check-in screen with the camera view" data-caption="Check-in screen" loading="lazy">
+          </div>
+        </div>
+        <div class="project__info">
+          <p class="project__meta">Personal project, 2026</p>
+          <h3 class="project__title"><span>Hadir: Face Attendance</span></h3>
+          <p>
+            A face-recognition attendance app for small businesses that runs on any tablet or laptop
+            with a camera. Recognition happens in the browser, so no face photo leaves the device. It
+            keeps working offline, syncs to Google Sheets, and produces a monthly recap ready for payroll.
+          </p>
+          <ul class="tags tags--line"><li>TensorFlow.js</li><li>face-api</li><li>PWA</li><li>IndexedDB</li></ul>
+          <div class="project__links">
+            <a href="https://ghozi-abdullah.github.io/Absensi-Face-ID/" class="pill pill--dark" target="_blank" rel="noopener">Visit website</a>
+            <a href="https://github.com/Ghozi-Abdullah/Absensi-Face-ID" class="pill" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="p-skd" class="project" data-gallery>
+        <div class="project__media project__media--two">
+          <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+1 photo</button>
+          <figure><img src="assets/img/skd-beranda.webp" alt="Daily to-do list and countdown to the test" loading="lazy"><figcaption>Daily study plan</figcaption></figure>
+          <figure><img src="assets/img/skd-tryout.webp" alt="Timed try-out page" loading="lazy"><figcaption>Timed try-out</figcaption></figure>
+          <div class="gallery-extra" hidden>
+            <img src="assets/img/skd-latihan.webp" alt="Practice by topic" data-caption="Practice by topic with explanations" loading="lazy">
+          </div>
+        </div>
+        <div class="project__info">
+          <p class="project__meta">Personal project, 2026</p>
+          <h3 class="project__title"><span>Latihan SKD CPNS</span></h3>
+          <p>
+            A study site for the civil service entrance test: practice by topic with an explanation
+            for every answer, a 110-question timed try-out scored like the official CAT system, a
+            63-day study plan, and six learning games. Optional Supabase accounts add leaderboards
+            and online matches.
+          </p>
+          <ul class="tags tags--line"><li>JavaScript</li><li>Supabase</li><li>HTML</li><li>CSS</li></ul>
+          <div class="project__links">
+            <a href="https://ghozi-abdullah.github.io/latihan-skd/" class="pill pill--dark" target="_blank" rel="noopener">Visit website</a>
+            <a href="https://github.com/Ghozi-Abdullah/latihan-skd" class="pill" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="p-food" class="project" data-gallery>
         <div class="project__media project__media--two">
           <figure><img src="assets/img/food-agri-trend.webp" alt="Line chart of agricultural production across three villages" loading="lazy"><figcaption>Agricultural production trends</figcaption></figure>
           <figure><img src="assets/img/food-nutrition.webp" alt="Stacked bar chart of nutritional composition" loading="lazy"><figcaption>Nutritional composition analysis</figcaption></figure>
@@ -303,7 +388,7 @@
         </div>
       </article>
 
-      <article id="p-mall" class="project">
+      <article id="p-mall" class="project" data-gallery>
         <div class="project__media project__media--two">
           <figure><img src="assets/img/revou-mall-dashboard.webp" alt="Brunswick Square Mall 2022 sales dashboard" loading="lazy"><figcaption>Data visualization</figcaption></figure>
           <figure><img src="assets/img/revou-cleaning.webp" alt="Spreadsheet used to document data cleaning" loading="lazy"><figcaption>Data cleaning documentation</figcaption></figure>
@@ -329,7 +414,7 @@
         </div>
       </article>
 
-      <article id="p-web" class="project">
+      <article id="p-web" class="project" data-gallery>
         <div class="project__media project__media--yellow">
           <figure class="devices">
             <img src="assets/img/revou-web-laptop.webp" alt="Website dashboard on a laptop" loading="lazy" class="devices__laptop">
@@ -375,10 +460,10 @@
             <div class="xp__body">
               <ul class="bullets">
                 <li>Data analyst in the Consumer Loan Group, continuing the KPR analytics work started during the Maganghub internship.</li>
-                <li>Working on the KPR Portfolio Dashboard, which tracks the home loan portfolio by regional office, branch, and loan segment.</li>
+                <li>Built the KPR Analytics dashboard covering outstanding, NPL, disbursement, realization by source, portfolio segments, and application SLA. A demo with dummy data is in Projects.</li>
               </ul>
               <div class="xp__photos">
-                <img src="assets/img/kpr-portfolio.webp" alt="KPR Portfolio Dashboard" loading="lazy">
+                <img src="assets/img/kpr-demo-direktur.webp" alt="KPR Analytics Dashboard, shown with dummy data" loading="lazy">
               </div>
             </div>
           </details>

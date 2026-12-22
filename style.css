@@ -523,6 +523,7 @@ a.round-btn:hover { transform: rotate(45deg); }
 }
 .project:nth-child(even) .project__media { order: 2; }
 
+.project__media { position: relative; }   /* tempat tanda "+N photos" */
 .project__media img {
   width: 100%;
   border-radius: var(--radius-md);
