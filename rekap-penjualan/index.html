@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekap Penjualan: dari Excel ke PowerPoint</title>
+<meta name="description" content="Unggah file penjualan toko, lalu unduh presentasi enam slide bergaya konsultan. Grafiknya asli PowerPoint dan semuanya dihitung di browser.">
+<meta name="theme-color" content="#081C36">
+<link rel="canonical" href="https://ghozi-abdullah.github.io/portfolio-ghozi-abdullah/rekap-penjualan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rekap Penjualan: dari Excel ke PowerPoint">
+<meta property="og:description" content="Unggah file penjualan toko, lalu unduh presentasi enam slide bergaya konsultan.">
+<meta property="og:url" content="https://ghozi-abdullah.github.io/portfolio-ghozi-abdullah/rekap-penjualan/">
+<meta property="og:image" content="https://ghozi-abdullah.github.io/portfolio-ghozi-abdullah/rekap-penjualan/assets/img/bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/gaya.css">
+<link rel="modulepreload" href="js/utama.js">
+<link rel="modulepreload" href="js/dek.js">
+<link rel="modulepreload" href="js/pratinjau.js">
+<script type="module" src="js/utama.js"></script>
+</head>
+<body>
+<a class="lewati" href="#korsel" data-t="lewati">Langsung ke slide</a>
+
+<header class="atas">
+  <div class="wadah atas-isi">
+    <a class="merek" href="./"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="17" width="6" height="11"/><rect x="13" y="11" width="6" height="17"/><rect class="tinggi" x="23" y="4" width="6" height="24"/></svg>Rekap Penjualan</a>
+    <nav class="menu" aria-label="Bagian halaman" data-t-label="bagian">
+      <a href="#cara" data-t="nav-cara">Cara pakai</a>
+      <a href="#kolom" data-t="nav-kolom">Kolom yang dibaca</a>
+      <a href="#hitungan" data-t="nav-hitung">Cara menghitung</a>
+    </nav>
+    <div class="bahasa" role="group" aria-label="Bahasa" data-t-label="bahasa">
+      <button type="button" data-bahasa="id" lang="id" aria-pressed="true" aria-label="ID, Bahasa Indonesia">ID</button>
+      <button type="button" data-bahasa="en" lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panggung" aria-labelledby="judul-utama">
+    <div class="wadah panggung-isi">
+      <div class="ajakan">
+        <h1 id="judul-utama" data-t="h1">Dari Excel penjualan ke presentasi gaya konsultan</h1>
+        <p class="pengantar" data-t="pengantar">Unggah file penjualan tokomu. Enam slide dengan judul, grafik, dan langkah berikutnya langsung tersusun, siap diunduh sebagai PowerPoint yang masih bisa diedit.</p>
+      </div>
+
+      <div class="unggah">
+        <input class="tersembunyi" type="file" id="berkas" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" aria-describedby="privasi galat">
+        <label class="tombol tombol-terang" for="berkas"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ikon-excel" d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/></svg><span data-t="unggah">Unggah Excel atau CSV</span></label>
+        <p id="privasi" class="kecil" data-t="privasi">File tidak dikirim ke mana pun. Semuanya dihitung di browser kamu.</p>
+        <p id="galat" class="galat" role="alert" hidden></p>
+      </div>
+
+      <div class="hasil">
+        <section id="korsel" class="korsel" aria-roledescription="carousel" aria-label="Pratinjau slide" data-t-label="korsel" tabindex="-1">
+          <div class="bingkai">
+            <div class="rel" id="rel" tabindex="0" role="group" aria-label="Pratinjau slide" data-t-label="korsel"><div class="slide-kosong"></div></div>
+          </div>
+          <div class="kendali">
+            <button type="button" class="panah" id="sebelum" aria-label="Slide sebelumnya" data-t-label="sebelum"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p id="posisi" aria-live="polite"></p>
+            <button type="button" class="panah" id="sesudah" aria-label="Slide berikutnya" data-t-label="sesudah"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="tombol tombol-garis" id="buka-layar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-t="layar-penuh">Layar penuh</span></button>
+            <button type="submit" form="pengaturan" class="tombol tombol-utama" id="unduh"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-t="unduh">Unduh PowerPoint</span></button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+          <div class="strip" id="strip" role="group" aria-label="Pilih slide" data-t-label="pilih"></div>
+        </section>
+
+        <form class="pengaturan" id="pengaturan">
+          <div class="isian isian-toko">
+            <label for="toko" data-t="toko">Nama toko</label>
+            <input type="text" id="toko" maxlength="60" autocomplete="organization">
+          </div>
+          <div class="isian isian-bulan">
+            <label for="bulan" data-t="bulan-laporan">Bulan laporan</label>
+            <select id="bulan"></select>
+          </div>
+          <fieldset class="isian warna">
+            <legend data-t="warna">Warna slide</legend>
+            <label><input type="radio" name="tema" value="biru" checked><span style="--w:#1F5FD0;--g:#0B2545"></span><b class="tersembunyi" data-t="biru">Biru</b></label>
+            <label><input type="radio" name="tema" value="hijau"><span style="--w:#12805A;--g:#0E3B2E"></span><b class="tersembunyi" data-t="hijau">Hijau</b></label>
+            <label><input type="radio" name="tema" value="ungu"><span style="--w:#6B3FB5;--g:#2E1A52"></span><b class="tersembunyi" data-t="ungu">Ungu</b></label>
+            <label><input type="radio" name="tema" value="hitam"><span style="--w:#4A4A53;--g:#1B1B1F"></span><b class="tersembunyi" data-t="hitam">Hitam</b></label>
+          </fieldset>
+          <div class="isian isian-logo">
+            <input class="tersembunyi" type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <label class="tombol tombol-garis" for="logo" id="label-logo">Tambah logo</label>
+            <button type="button" class="tombol tombol-garis" id="hapus-logo" hidden>Hapus logo</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="kartu-data" aria-labelledby="nama-data">
+        <h2 id="nama-data">Data contoh</h2>
+        <p id="ket-data" class="kecil">Tiga belas bulan penjualan toko perlengkapan rumah. Semua angkanya karangan.</p>
+        <dl id="fakta-data"></dl>
+        <p id="kolom-terbaca" class="kecil"></p>
+        <details id="lewat" class="kecil" hidden><summary></summary><ul></ul></details>
+        <div class="kartu-aksi">
+          <button type="button" class="tautan" id="tombol-kolom" data-t="cocokkan" hidden>Cocokkan kolom</button>
+          <button type="button" class="tautan" id="tombol-contoh" data-t="kembali" hidden>Kembali ke data contoh</button>
+          <a class="tautan" id="unduh-contoh" href="contoh/contoh-penjualan-toko.xlsx" download data-t="unduh-contoh">Unduh contoh Excel</a>
+          <a class="tautan" id="unduh-templat" href="contoh/templat-penjualan.xlsx" download data-t="unduh-templat">Unduh templat kosong</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="bagian wadah" id="cara" aria-labelledby="judul-cara">
+    <h2 id="judul-cara" data-t="cara-judul">Tiga langkah, tanpa menyusun grafik satu pun</h2>
+    <ol class="langkah">
+      <li><div class="gambar" aria-hidden="true"><table class="mini-tabel"><tr><th data-t="k-tanggal">Tanggal</th><th data-t="k-cabang">Cabang</th><th data-t="k-total">Total</th></tr><tr><td>28/11/2026</td><td>Bandung</td><td>189.000</td></tr><tr><td>28/11/2026</td><td>Medan</td><td>249.000</td></tr><tr><td>29/11/2026</td><td>Semarang</td><td>99.000</td></tr></table></div><h3 data-t="cara-1">Siapkan datanya</h3><p data-t="cara-1-isi">Pakai file penjualan yang sudah ada, dari kasir atau dari Excel. Satu baris untuk satu barang terjual bisa, satu baris per hari juga bisa.</p></li>
+      <li><div class="gambar" aria-hidden="true"><ul class="pasangan"><li><span>Tgl Transaksi</span><b data-t="k-tanggal">Tanggal</b></li><li><span>Outlet</span><b data-t="k-cabang">Cabang</b></li><li><span>Total (Rp)</span><b data-t="k-total">Total</b></li></ul></div><h3 data-t="cara-2">Unggah filenya</h3><p data-t="cara-2-isi">Kolom tanggal, total, cabang, dan kategori dikenali sendiri. Kalau ada yang salah tebak, betulkan lewat Cocokkan kolom.</p></li>
+      <li><div class="gambar" aria-hidden="true"><div class="tumpukan" id="tumpukan"></div></div><h3 data-t="cara-3">Unduh dan presentasikan</h3><p data-t="cara-3-isi">Grafik dan tabelnya asli PowerPoint, jadi angka dan tulisannya masih bisa diubah. Tiap slide punya catatan pembicara.</p></li>
+    </ol>
+  </section>
+
+  <section class="bagian bagian-tipis" id="kolom" aria-labelledby="judul-kolom">
+    <div class="wadah">
+      <h2 id="judul-kolom" data-t="kolom-judul">Cukup tanggal dan total, kolom lain membuat slidenya lebih lengkap</h2>
+      <p class="pengantar-bagian" data-t="kolom-pengantar">Urutan kolomnya bebas, dan baris judulnya boleh ada di bawah nama toko atau logo.</p>
+      <table class="tabel-kolom">
+        <thead><tr><th scope="col" data-t="tk-kolom">Kolom</th><th scope="col" data-t="tk-perlu">Perlu</th><th scope="col" data-t="tk-judul">Judul yang dikenali</th><th scope="col" data-t="tk-untuk">Dipakai untuk</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-t="k-tanggal">Tanggal</th><td data-t="wajib">Wajib</td><td>Tanggal, Tgl, Bulan, Order Date</td><td data-t="u-tanggal">Omzet per bulan</td></tr>
+          <tr><th scope="row" data-t="k-total">Total</th><td data-t="wajib-total">Wajib, atau Harga dan Jumlah</td><td>Total, Omzet, Penjualan, Revenue, Sales</td><td data-t="u-total">Semua angka omzet</td></tr>
+          <tr><th scope="row" data-t="k-cabang">Cabang</th><td data-t="boleh">Boleh kosong</td><td>Cabang, Toko, Outlet, Kota, Store</td><td data-t="u-cabang">Slide peringkat cabang</td></tr>
+          <tr><th scope="row" data-t="k-kategori">Kategori</th><td data-t="boleh">Boleh kosong</td><td>Kategori, Jenis, Departemen, Category</td><td data-t="u-kategori">Slide kategori</td></tr>
+          <tr><th scope="row" data-t="k-nomor">No transaksi</th><td data-t="boleh">Boleh kosong</td><td>No Nota, Struk, Invoice, Order ID</td><td data-t="u-nomor">Transaksi dan rata-rata belanja</td></tr>
+          <tr><th scope="row" data-t="k-produk">Produk</th><td data-t="boleh">Boleh kosong</td><td>Nama Barang, Item, Menu, Product</td><td data-t="u-produk">Nama produk di temuan</td></tr>
+          <tr><th scope="row" data-t="k-target">Target, di lembar terpisah</th><td data-t="boleh">Boleh kosong</td><td>Bulan, Cabang, Target</td><td data-t="u-target">Capaian target</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bagian wadah" id="hitungan" aria-labelledby="judul-hitungan">
+    <h2 id="judul-hitungan" data-t="hitung-judul">Semua angkanya bisa kamu cek ulang di Excel</h2>
+    <dl class="hitungan">
+      <div><dt data-t="h-omzet">Omzet</dt><dd data-t="h-omzet-isi">Jumlah kolom Total pada bulan laporan. Kalau tidak ada kolom Total, dipakai harga dikali jumlah.</dd></div>
+      <div><dt data-t="h-transaksi">Transaksi</dt><dd data-t="h-transaksi-isi">Satu nomor transaksi dihitung sekali per cabang per hari. Rata-rata belanja adalah omzet dibagi jumlah transaksi.</dd></div>
+      <div><dt data-t="h-target">Capaian target</dt><dd data-t="h-target-isi">Omzet dibagi target di lembar Target, lalu dibulatkan ke bawah. Jadi 99,8% ditulis 99%, tidak pernah 100%.</dd></div>
+      <div><dt data-t="h-penuh">Bulan yang belum penuh</dt><dd data-t="h-penuh-isi">Kalau datanya baru sampai tanggal 16, pembandingnya juga tanggal 1 sampai 16 bulan sebelumnya.</dd></div>
+      <div><dt data-t="h-temuan">Temuan dan langkah</dt><dd data-t="h-temuan-isi">Dipilih dari perubahan yang rupiahnya paling besar: cabang yang paling jauh dari target, kategori yang paling turun, dan yang paling naik. Kalimatnya mengikuti aturan tetap, jadi data yang sama selalu menghasilkan tulisan yang sama.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <p><span data-t="kaki-buat">Dibuat oleh Ghozi Abdullah</span></p>
+    <p class="kaki-tautan"><a href="https://ghozi-abdullah.github.io/portfolio-ghozi-abdullah/" data-t="kaki-porto">Portfolio</a> <a href="https://github.com/Ghozi-Abdullah/rekap-penjualan" data-t="kaki-kode">Kode di GitHub</a></p>
+    <p class="kecil" data-t="kaki-contoh">Toko Contoh dan semua angkanya karangan.</p>
+  </div>
+</footer>
+
+<div class="lepas" id="lepas" hidden><p data-t="lepas">Lepaskan filenya di sini</p></div>
+
+<dialog id="dialog-kolom" class="dialog" aria-labelledby="dialog-judul" aria-describedby="dialog-isi">
+  <form method="dialog" id="form-kolom">
+    <div class="dialog-atas"><h2 id="dialog-judul" data-t="dialog-judul">Cocokkan kolom</h2><button type="button" class="tutup" data-tutup aria-label="Tutup" data-t-label="tutup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p id="dialog-isi" data-t="dialog-isi">Pilih kolom untuk tiap isian. Biarkan Tidak ada kalau memang tidak ada di filemu.</p>
+    <div id="pilihan-kolom" class="pilihan-kolom"></div>
+    <p id="galat-kolom" class="galat" role="alert" hidden></p>
+    <div class="dialog-bawah"><button type="button" class="tombol tombol-garis-gelap" data-tutup data-t="batal">Batal</button><button type="submit" class="tombol tombol-biru" data-t="terapkan">Susun slide</button></div>
+  </form>
+</dialog>
+
+<dialog id="layar" class="layar" aria-label="Presentasi" data-t-label="layar">
+  <div class="layar-slide" id="layar-slide" tabindex="-1" autofocus></div>
+  <div class="layar-kendali">
+    <button type="button" id="layar-sebelum" aria-label="Slide sebelumnya" data-t-label="sebelum"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="layar-posisi" aria-live="polite"></p>
+    <button type="button" id="layar-sesudah" aria-label="Slide berikutnya" data-t-label="sesudah"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" data-tutup aria-label="Tutup" data-t-label="tutup"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</dialog>
+
+<noscript><p class="wadah">Halaman ini butuh JavaScript untuk membaca Excel dan menyusun slide.</p></noscript>
+</body>
+</html>
