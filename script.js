@@ -461,8 +461,10 @@
 
     const saveData = navigator.connection && navigator.connection.saveData;
     if (!saveData && 'IntersectionObserver' in window && 'DecompressionStream' in window) {
-      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '900px' });
-      near.observe(stage);
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '500px' });
+      // tunggu halaman selesai dimuat dulu, supaya foto di hero tidak berebut koneksi dengan berkas 3D
+      const begin = () => setTimeout(() => near.observe(stage), 500);
+      if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
     }
   }
 

@@ -29,6 +29,6 @@ The stations come from the project cards in `index.html`. Give a card these attr
 
 ## Good to know
 
-- The 3D files (about 540 KB compressed) are downloaded only when the section is close to the screen, and drawing stops when it is out of view.
+- The 3D files (about 540 KB compressed) are downloaded after the rest of the page and only when the section is close to the screen. Drawing stops when it is out of view.
 - Without WebGL, with JavaScript modules blocked, or with data saver on, visitors see `poster.webp`; the station buttons still work.
 - With "reduce motion" turned on, the grass stands still and the dial jumps straight to the station.
