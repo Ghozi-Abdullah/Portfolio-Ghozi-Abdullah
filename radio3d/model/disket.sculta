@@ -1,0 +1,11 @@
+# Disket 3,5 inci dengan label GitHub.
+def tegak(m) = m | rot(90, 0, 0)
+def kotak(x0, y0, x1, y1, r, s=5) = fillet2d([(x0, y0, r), (x1, y0, r), (x1, y1, r), (x0, y1, r)], segs=s)
+_plan = fillet2d([(-0.60, -0.62, 0.05), (0.60, -0.62, 0.05), (0.60, 0.52, 0.01), (0.50, 0.62, 0.01), (-0.60, 0.62, 0.05)], segs=5)
+badan = tegak(extrude2d(_plan, -0.045, 0.045) | bevel(top_rim, 0.014, segs=3) | bevel(bottom_rim, 0.014, segs=3) | cut(box(0.09, 0.09, 1, at=(0.505, -0.525, 0))) | cut(extrude2d(kotak(-0.34, 0.20, 0.36, 0.70, 0.02), 0.032, 0.2))) | mat("arang", color=(0.035, 0.037, 0.055), roughness=0.42)
+geser = tegak(extrude2d(kotak(-0.30, 0.215, 0.27, 0.612, 0.018), 0.026, 0.050) | cut(box(0.15, 0.27, 1, at=(0.13, 0.415, 0)))) | mat("krom", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.22)
+label = tegak(extrude2d(kotak(-0.46, -0.60, 0.46, 0.09, 0.05), 0.040, 0.0485)) | mat("krem_tombol", color=(0.96, 0.93, 0.87), roughness=0.6)
+label_garis = tegak(extrude2d(kotak(-0.46, 0.00, 0.46, 0.09, 0.045), 0.044, 0.0500)) | mat("kuning", color=(0.94, 0.47, 0.035), roughness=0.6)
+tulisan = tegak(text3d("GITHUB", height=0.155, depth=0.012) | align(x, center, 0) | align(y, center, -0.22) | align(z, min, 0.044)) | mat("tinta", color=(0.02, 0.02, 0.03), roughness=0.6)
+garis_a = tegak(box(0.74, 0.010, 0.010, at=(0, -0.385, 0.047))) | mat("biru", color=(0.03, 0.05, 0.62), roughness=0.6)
+garis_b = tegak(box(0.74, 0.010, 0.010, at=(0, -0.480, 0.047))) | mat("biru", color=(0.03, 0.05, 0.62), roughness=0.6)

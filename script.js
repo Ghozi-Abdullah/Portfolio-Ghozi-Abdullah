@@ -6,6 +6,7 @@
    3. Parallax kata besar         8. Angka statistik menghitung naik
    4. Navbar menempel + aktif     9. Tombol kembali ke atas
    5. Menu HP                    10. Kartu hero miring mengikuti kursor
+                                 12. Radio 3D pemilih project
    ========================================================= */
 (() => {
   const root = document.documentElement;
@@ -333,6 +334,135 @@
       io.observe(footerWord);
     } else {
       footerWord.classList.add('is-in');
+    }
+  }
+
+  /* 12. Radio 3D di bagian Projects ------------------------ */
+  // Stasiun = kartu project yang punya data-station. Mesin 3D-nya baru diunduh saat radionya hampir terlihat.
+  const radio = $('#radio');
+  if (radio) {
+    const stations = $$('.show-card[data-station]').map(el => {
+      const link = $('.project__links a', el);
+      return {
+        id: el.id,
+        frek: Number(el.dataset.station),
+        nama: $('.show-card__title', el).textContent.trim().split(':')[0],
+        pendek: el.dataset.short,
+        ket: $('.show-card__meta', el).textContent.trim().split('.')[0],
+        baris: el.dataset.line,
+        url: link.href,
+        ajakan: link.textContent.trim()
+      };
+    }).sort((a, b) => a.frek - b.frek);
+
+    const stage = $('.radio__stage', radio);
+    const tip = $('.radio__tip', radio);
+    const now = $('.radio__now', radio);
+    const list = $('.radio__stations', radio);
+    now.hidden = false;
+    now.innerHTML = `
+      <div aria-live="polite"><p class="radio__freq"></p><p class="radio__title"></p></div>
+      <p class="radio__line"></p>
+      <div class="radio__links">
+        <a class="pill pill--dark" target="_blank" rel="noopener"></a>
+        <a class="pill">Details</a>
+        <button class="pill radio__sound" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h2v4H3zM7 6h2v12H7zM11 3h2v18h-2zM15 8h2v8h-2zM19 5h2v14h-2z"/></svg><span>Play sound</span></button>
+      </div>`;
+    const [open, details] = $$('.radio__links a', now);
+    const sound = $('.radio__sound', now);
+    let engine = null;
+    let active = 0;
+
+    const chips = stations.map((s, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'radio__chip';
+      b.textContent = s.pendek;
+      b.addEventListener('click', () => { tune(i); if (engine) engine.pilih(i); });
+      li.append(b);
+      list.append(li);
+      return b;
+    });
+
+    // perbarui keterangan di bawah radio dan chip yang menyala
+    const tune = i => {
+      const s = stations[i];
+      active = i;
+      $('.radio__freq', now).textContent = s.frek.toFixed(1) + ' MHz';
+      $('.radio__title', now).textContent = s.nama;
+      $('.radio__line', now).textContent = s.baris;
+      open.href = s.url;
+      open.textContent = s.ajakan;
+      details.href = '#' + s.id;
+      details.setAttribute('aria-label', 'Details of ' + s.nama);
+      chips.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
+      const c = chips[i];
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: c.offsetLeft - (list.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    tune(0);
+
+    const labels = { ponsel: 'Contact me', disket: 'See my GitHub', cakram: 'Play the radio', kenop: 'Drag to tune', suara: 'Sound' };
+    const showTip = (name, pos) => {
+      const on = Boolean(labels[name] && pos);
+      tip.classList.toggle('is-on', on);
+      if (!on) return;
+      tip.textContent = labels[name];
+      tip.classList.toggle('is-below', pos.bawah);
+      const half = tip.offsetWidth / 2 + 8;
+      tip.style.setProperty('--x', clamp(pos.x, half, stage.clientWidth - half).toFixed(1) + 'px');
+      tip.style.setProperty('--y', pos.y.toFixed(1) + 'px');
+    };
+    const setSound = on => {
+      sound.setAttribute('aria-pressed', String(on));
+      $('span', sound).textContent = on ? 'Stop sound' : 'Play sound';
+    };
+    sound.addEventListener('click', () => engine && engine.ubahSuara(!engine.suara));
+
+    const load = async () => {
+      try {
+        const { pasang } = await import('./assets/3d/radio3d.js?v=1');
+        engine = await pasang({
+          wadah: stage,
+          kanvas: $('.radio__canvas', radio),
+          stasiun: stations,
+          aktif: active,
+          aset: 'assets/3d/',
+          tenang: reduce,
+          sentuh: window.matchMedia('(pointer: coarse)').matches,
+          saatPilih: tune,
+          saatSuara: setSound,
+          saatSorot: showTip,
+          buka: name => {
+            if (name === 'buka') window.open(stations[active].url, '_blank', 'noopener');
+            if (name === 'disket') window.open('https://github.com/Ghozi-Abdullah', '_blank', 'noopener');
+            if (name === 'ponsel') $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+      } catch (err) {
+        return;                                   // tanpa WebGL: gambar diam dan chip tetap bisa dipakai
+      }
+      stage.classList.add('is-3d');
+      sound.hidden = false;
+      engine.pilih(active);
+      // menggambar hanya selama radionya terlihat
+      let seen = false;
+      const sync = () => (seen && !document.hidden ? engine.mulai() : engine.henti());
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { rootMargin: '80px' }).observe(stage);
+      document.addEventListener('visibilitychange', sync);
+      // petunjuk singkat: kenopnya bisa diputar
+      const hint = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        hint.disconnect();
+        setTimeout(() => { const p = engine.letak('kenop'); showTip('kenop', p); setTimeout(() => showTip(''), 3600); }, 900);
+      }, { threshold: .6 });
+      hint.observe(stage);
+    };
+
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!saveData && 'IntersectionObserver' in window && 'DecompressionStream' in window) {
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '900px' });
+      near.observe(stage);
     }
   }
 

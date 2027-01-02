@@ -1,0 +1,54 @@
+# Radio saku Y2K untuk portfolio Ghozi, dimodelkan dengan Sculta (https://github.com/wrong-nebula/sculta).
+# Bidang kerja: x = kanan, y = atas, z = ke arah penonton. tegak() memutarnya ke sumbu Z-up milik Sculta.
+def tegak(m) = m | rot(90, 0, 0)
+def kotak(x0, y0, x1, y1, r, s=8) = fillet2d([(x0, y0, r), (x1, y0, r), (x1, y1, r), (x0, y1, r)], segs=s)
+
+# ---------- badan ----------
+_lubang = [(-1.30 + 0.172*i, 0.36 + 0.172*j, 0.5) for j in range(4) for i in range(16)]
+_badan = extrude2d(kotak(-1.66, 0, 1.66, 3.05, 0.50, 12), -0.54, 0.54)
+  | bevel(top_rim, 0.19, segs=6) | bevel(bottom_rim, 0.19, segs=6)
+  | cut(extrude2d(kotak(-1.39, 1.70, 1.39, 2.80, 0.17), 0.46, 0.80))
+  | cut(extrude2d(kotak(-1.39, 1.03, -0.84, 1.55, 0.13), 0.44, 0.80))
+  | cut(extrude2d(kotak(-0.76, 1.03, -0.21, 1.55, 0.13), 0.44, 0.80))
+  | cut(extrude2d(kotak(-0.13, 1.03, 0.42, 1.55, 0.13), 0.44, 0.80))
+  | cut(cyl(0.46, 0.4, segs=64), at=(0.98, 1.22, 0.64))
+  | cut(cyl(0.050, 0.3, segs=12), at=_lubang)
+badan = tegak(_badan) | mat("krem", color=(0.93, 0.89, 0.81), roughness=0.36)
+_lub = box(2.9, 0.80, 0.02, at=(0.02, 0.62, 0.362))
+dasar_lubang = tegak(_lub) | mat("hitam", color=(0.03, 0.03, 0.05), roughness=0.9)
+
+# ---------- layar ----------
+_bingkai = extrude2d(kotak(-1.375, 1.715, 1.375, 2.785, 0.155), 0.44, 0.548) | bevel(top_rim, 0.022, segs=3)
+bingkai = tegak(_bingkai) | mat("kaca_hitam", color=(0.012, 0.012, 0.02), roughness=0.12)
+
+# ---------- tombol ----------
+def tombol(x0) = tegak(extrude2d(kotak(x0 + 0.018, 1.048, x0 + 0.532, 1.532, 0.115), 0.40, 0.635) | bevel(top_rim, 0.055, segs=4))
+def segitiga(cx, a) = tegak(extrude2d([(cx - 0.075*a, 1.19), (cx + 0.085*a, 1.29), (cx - 0.075*a, 1.39)] if a > 0 else [(cx + 0.075, 1.39), (cx - 0.085, 1.29), (cx + 0.075, 1.19)], 0.62, 0.652))
+tombol_mundur = tombol(-1.39) | mat("krem_tombol", color=(0.96, 0.93, 0.87), roughness=0.34)
+tombol_suara = tombol(-0.76) | mat("kuning", color=(0.94, 0.47, 0.035), roughness=0.30)
+tombol_maju = tombol(-0.13) | mat("krem_tombol", color=(0.96, 0.93, 0.87), roughness=0.34)
+ikon_mundur = segitiga(-1.115, -1) | mat("tinta", color=(0.02, 0.02, 0.03), roughness=0.5)
+ikon_maju = segitiga(0.145, 1) | mat("tinta", color=(0.02, 0.02, 0.03), roughness=0.5)
+_bar = [extrude2d(kotak(-0.485 + 0.062*i - 0.017, 1.29 - h, -0.485 + 0.062*i + 0.017, 1.29 + h, 0.015, 3), 0.62, 0.652) for (i, h) in [(-2, 0.045), (-1, 0.095), (0, 0.145), (1, 0.080), (2, 0.115)]]
+ikon_suara = tegak(union(_bar)) | mat("tinta", color=(0.02, 0.02, 0.03), roughness=0.5)
+
+# ---------- kenop putar ----------
+_kenop = cyl(0.415, 0.34, segs=72, at=(0.98, 1.22, 0.63)) | bevel(top_rim, 0.060, segs=5) | cut(cyl(0.020, 0.4, segs=8), at=[(0.98 + 0.424*cos(2*pi*i/36), 1.22 + 0.424*sin(2*pi*i/36), 0.63) for i in range(36)]) | cut(ellipsoid(0.085, 0.085, 0.050), at=(0.98, 1.47, 0.805))
+kenop = tegak(_kenop) | mat("krem_tombol", color=(0.96, 0.93, 0.87), roughness=0.34) | pivot((0.98, 0, 1.22))
+cincin = tegak(torus(0.452, 0.026, segs=72, rings=12, at=(0.98, 1.22, 0.540))) | mat("krom", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.14)
+_garis = [box(0.013, 0.050 if i % 5 == 0 else 0.030, 0.006, at=(0, 0.535, 0.541)) | rot(0, 0, 135 - 13.5*i) | move(0.98, 1.22, 0) for i in range(21)]
+garis_skala = tegak(union(_garis)) | mat("tinta", color=(0.02, 0.02, 0.03), roughness=0.5)
+
+# ---------- pegangan, antena, tombol atas ----------
+pegangan = arc_tube(center=(-0.10, 0, 2.98), rx=1.02, rz=0.56, start=0, end=180, r=0.080) | mat("krom", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.14)
+_engsel = cyl(0.135, 0.16, segs=28) | bevel(top_rim, 0.035, segs=3)
+engsel = _engsel | add(_engsel | move(-2.04, 0, 0)) | move(0.92, 0, 3.10) | mat("krem_tombol", color=(0.96, 0.93, 0.87), roughness=0.34)
+_ant = cyl(0.052, 0.62, segs=20, z0=0) | add(cyl(0.040, 0.64, segs=20, z0=0.60)) | add(cyl(0.029, 0.62, segs=18, z0=1.22)) | add(cyl(0.019, 0.46, segs=16, z0=1.82)) | add(sphere(0.062, segs=20, rings=12, at=(0, 0, 2.32)))
+antena = _ant | rot(0, 50, 0) | move(1.24, -0.16, 3.07) | mat("krom", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.14) | pivot((1.24, -0.16, 3.07))
+dudukan = sphere(0.105, segs=24, rings=14, at=(1.24, -0.16, 3.05)) | mat("krom", color=(0.80, 0.82, 0.86), metallic=1, roughness=0.14)
+
+# ---------- pelindung samping tembus pandang ----------
+_luar = extrude2d(kotak(-1.715, -0.055, 1.715, 3.105, 0.53, 12), -0.595, 0.595) | bevel(top_rim, 0.205, segs=6) | bevel(bottom_rim, 0.205, segs=6)
+_isi = extrude2d(kotak(-1.66, 0, 1.66, 3.05, 0.50, 12), -0.54, 0.54) | bevel(top_rim, 0.19, segs=6) | bevel(bottom_rim, 0.19, segs=6)
+_pel = _luar | cut(_isi) | cut(box(2.98, 5, 3, at=(0, 1.5, 0)))
+pelindung = tegak(_pel) | mat("biru_bening", color=(0.10, 0.20, 0.92, 0.62), roughness=0.10, transmission=0.6)

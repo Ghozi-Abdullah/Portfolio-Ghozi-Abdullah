@@ -1,0 +1,14 @@
+{
+  "name": "radio3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "models": "for f in radio ponsel disket cakram; do npx -y sculta-3d@0.6.0 eval --strict --scene --out model/$f.glb model/$f.sculta; done",
+    "prepare3d": "python3 siapkan_model.py",
+    "build": "esbuild src/utama.js --bundle --format=esm --minify --target=es2022 --outfile=../assets/3d/radio3d.js --legal-comments=none"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "three": "0.188.0"
+  }
+}

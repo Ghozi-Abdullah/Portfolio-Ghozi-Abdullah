@@ -13,14 +13,14 @@
 
   <!-- Angka ?v=6 memaksa browser mengambil file terbaru. Naikkan angkanya (v=4, v=5, ...)
        setiap kali style.css atau script.js diubah. -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 
   <!-- Tandai bahwa JavaScript aktif (supaya animasi pembuka tidak berkedip) -->
   <script>
     document.documentElement.classList.add('js');
     setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 2500);
   </script>
-  <script src="script.js?v=6" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="script.js?v=7" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 
@@ -118,12 +118,32 @@
 
     <!-- ============ PROJECTS (dashboard & web app buatan sendiri) ============ -->
     <section id="projects" class="showcase">
-      <h2 class="big-heading">projects</h2>
-      <div class="wrap">
-        <p class="showcase__intro">Dashboards and web apps I've built. Open any of them to try it.</p>
 
+      <!-- Radio 3D: kenopnya memilih project. Daftar stasiunnya dibaca dari atribut data-station,
+           data-short, dan data-line di tiap kartu project di bawah. Kode sumbernya ada di folder radio3d. -->
+      <div class="radio" id="radio">
+        <div class="radio__sky">
+          <h2 class="big-heading">projects</h2>
+          <div class="wrap radio__top">
+            <p class="showcase__intro">Dashboards and web apps I've built, all on one radio. Turn the dial to tune in to a project, or pick a station.</p>
+            <ul class="radio__stations" aria-label="Stations"></ul>
+          </div>
+          <div class="radio__stage">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/3d/poster-hp.webp" width="780" height="998">
+              <source media="(max-width: 1024px)" srcset="assets/3d/poster-tablet.webp" width="1230" height="714">
+              <img class="radio__poster" src="assets/3d/poster.webp" width="1800" height="900" alt="A cream pocket radio from the early 2000s in blue grass, with a CD, a floppy disk and a flip phone around it" loading="lazy">
+            </picture>
+            <canvas class="radio__canvas" aria-hidden="true"></canvas>
+            <span class="radio__tip" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="wrap radio__now" hidden></div>
+      </div>
+
+      <div class="wrap">
         <div class="showcase__grid">
-          <article id="p-kpr" class="show-card show-card--wide" data-gallery>
+          <article id="p-kpr" class="show-card show-card--wide" data-station="89.2" data-short="KPR Analytics" data-line="Daily home loan monitoring across 18 regions, rebuilt here with dummy data." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+5 photos</button>
               <img src="assets/img/kpr-demo-direktur.webp" alt="KPR Analytics executive summary with outstanding, NPL and disbursement tiles" loading="lazy">
@@ -153,7 +173,7 @@
             </div>
           </article>
 
-          <article id="p-rekap" class="show-card show-card--wide" data-gallery>
+          <article id="p-rekap" class="show-card show-card--wide" data-station="91.9" data-short="Rekap Penjualan" data-line="Turns a store's Excel file into a six-slide, consulting-style PowerPoint." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+5 photos</button>
               <img src="assets/img/rekap-beranda.webp" alt="Rekap Penjualan home page with an upload button and a preview of six slides" loading="lazy">
@@ -183,7 +203,7 @@
             </div>
           </article>
 
-          <article id="p-peta" class="show-card" data-gallery>
+          <article id="p-peta" class="show-card" data-station="94.6" data-short="Peta Perbankan" data-line="Financial reports of 100 Indonesian banks, ranked and compared side by side." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+4 photos</button>
               <img src="assets/img/peta-beranda.webp" alt="Peta Perbankan home page comparing the largest banks" loading="lazy">
@@ -211,7 +231,7 @@
             </div>
           </article>
 
-          <article id="p-tracking" class="show-card" data-gallery>
+          <article id="p-tracking" class="show-card" data-station="97.3" data-short="Tracking Loker" data-line="Nearly 20,000 job openings in 38 provinces, refreshed twice a day." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+2 photos</button>
               <img src="assets/img/tracking-lowongan.webp" alt="Tracking Loker home page with job search" loading="lazy">
@@ -237,7 +257,7 @@
             </div>
           </article>
 
-          <article id="p-hadir" class="show-card" data-gallery>
+          <article id="p-hadir" class="show-card" data-station="99.9" data-short="Hadir" data-line="Face-recognition attendance that runs in the browser, so no photo leaves the device." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+2 photos</button>
               <img src="assets/img/hadir-absen.webp" alt="Hadir check-in screen with the camera view and today's attendance" loading="lazy">
@@ -262,7 +282,7 @@
             </div>
           </article>
 
-          <article id="p-skd" class="show-card" data-gallery>
+          <article id="p-skd" class="show-card" data-station="102.6" data-short="Latihan SKD" data-line="Practice questions and a timed try-out for the civil service entrance test." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+2 photos</button>
               <img src="assets/img/skd-beranda.webp" alt="Daily to-do list and countdown to the test" loading="lazy">
@@ -287,7 +307,7 @@
             </div>
           </article>
 
-          <article id="p-undangan" class="show-card show-card--wide" data-gallery>
+          <article id="p-undangan" class="show-card show-card--wide" data-station="105.7" data-short="Wedding Invitation" data-line="A sea-themed invitation where every guest gets a link with their own name." data-gallery>
             <div class="show-card__media">
               <button class="gallery-badge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>+5 photos</button>
               <img src="assets/img/undangan-sampul.webp" alt="Wedding invitation cover with the couple's names, a polaroid of a cliff temple and the guest's name" loading="lazy">
